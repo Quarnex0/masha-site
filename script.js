@@ -44,10 +44,45 @@
   modal.addEventListener('click',e=>{if(e.target===modal)closeLetter()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePhoto();closeLetter()}if(e.key==='ArrowRight'&&lightbox.classList.contains('open'))showPhoto(photoIndex+1);if(e.key==='ArrowLeft'&&lightbox.classList.contains('open'))showPhoto(photoIndex-1)});
 
-  // Счётчик объятий.
-  const hugKey='masha-hugs-v2';let hugs=Number(localStorage.getItem(hugKey)||0);const hugCount=$('#hugCount');
+  // Общие обнимашки: облачный счётчик + локальное сохранение + синхронизация между двумя устройствами.
+  const HUG_API='https://api.restful-api.dev/objects/ff808181a2289a8e01a2b480a73c565a';
+  const hugKey='masha-hugs-v3';
+  const hugCount=$('#hugCount'), hugButton=$('#hugButton');
+  let hugs=Number(localStorage.getItem(hugKey)||0), hugPending=0;
+  let hugQueue=Promise.resolve();
+
   function renderHugs(){hugCount.textContent=hugs.toLocaleString('ru-RU')}
-  renderHugs();$('#hugButton').addEventListener('click',()=>{hugs++;localStorage.setItem(hugKey,hugs);renderHugs();$('#hugButton').textContent='Обнимашка отправлена ♡';setTimeout(()=>$('#hugButton').textContent='Обнять Машу ещё раз ♡',1300)});
+  function setHugs(v){hugs=Math.max(0,Number(v)||0);localStorage.setItem(hugKey,String(hugs));renderHugs()}
+  async function fetchHugs(){
+    const r=await fetch(HUG_API,{cache:'no-store'});
+    if(!r.ok) throw new Error('hug fetch');
+    const j=await r.json();
+    setHugs(j?.data?.hugs);
+  }
+  async function saveHugs(v){
+    const r=await fetch(HUG_API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'masha-hugs',data:{hugs:v}})});
+    if(!r.ok) throw new Error('hug save');
+    const j=await r.json();
+    if(j?.data?.hugs!==undefined) setHugs(j.data.hugs);
+  }
+  function addHug(){
+    hugPending++;
+    hugQueue=hugQueue.then(async()=>{
+      try{ await fetchHugs() }catch(_){}
+      const next=hugs+1;
+      setHugs(next);
+      hugCount.animate([{transform:'scale(1)'},{transform:'scale(1.35)',color:'#ff9fbd'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+      hugButton.classList.remove('tapped');void hugButton.offsetWidth;hugButton.classList.add('tapped');
+      try{ await saveHugs(next) }catch(_){}
+      hugPending--;
+    });
+  }
+  renderHugs();
+  hugButton.addEventListener('click',addHug);
+  fetchHugs().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!hugPending)fetchHugs().catch(()=>{})});
+  window.addEventListener('focus',()=>{if(!hugPending)fetchHugs().catch(()=>{})});
+  setInterval(()=>{if(!document.hidden&&!hugPending)fetchHugs().catch(()=>{})},6000);
 
   // Терминал-сюрприз.
   const out=$('#terminalOutput'), input=$('#terminalInput');
