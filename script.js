@@ -62,13 +62,31 @@
   $('#terminalForm').addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())runCommand(input.value);input.value=''});
   $$('.terminal-shortcuts button').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
 
-  // Музыка: «Где бы я ни был» — BUSHIDO ZHO, старт примерно с 24-й секунды, автозапуск при входе.
+  // Музыка: «Где бы я ни был» — BUSHIDO ZHO, старт с 24-й секунды, автозапуск при входе, тихо (20%).
   const TRACK_START = 24;
   const MUSIC_VOLUME = 0.2;
   const audio=$('#bgMusic'), musicBtn=$('#musicToggle'), musicPrompt=$('#musicPrompt');
+  const isIOS=/iP(hone|ad|od)/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   audio.volume = MUSIC_VOLUME;
-  let userPaused=false, musicUnlocked=false;
+  let userPaused=false, musicUnlocked=false, iosGain=null, iosCtx=null;
 
+  // На iOS громкость <audio> игнорируется — подключаем трек через GainNode с коэффициентом 0.2.
+  function ensureIOSGain(){
+    if(!isIOS) return;
+    try{
+      if(!iosCtx){
+        const AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC) return;
+        iosCtx=new AC();
+        const src=iosCtx.createMediaElementSource(audio);
+        iosGain=iosCtx.createGain();
+        iosGain.gain.value=MUSIC_VOLUME;
+        src.connect(iosGain);
+        iosGain.connect(iosCtx.destination);
+      }
+      if(iosCtx.state!=='running') iosCtx.resume().catch(()=>{});
+    }catch(_){}
+  }
   function seekToStart(){
     try{ if(audio.readyState>=1) audio.currentTime=TRACK_START; }catch(_){}
   }
@@ -81,8 +99,10 @@
   }
   function startMusic(reset){
     if(userPaused) return Promise.resolve();
+    ensureIOSGain();
     audio.volume = MUSIC_VOLUME;
     if(reset || !audio.currentTime) seekToStart();
+    // play() вызываем синхронно внутри обработчика пользовательского действия — иначе iOS не даст звук.
     return audio.play().then(()=>{musicUnlocked=true;syncMusicUI()}).catch(()=>syncMusicUI());
   }
   function toggleMusic(){
@@ -90,16 +110,24 @@
     else{userPaused=false;startMusic(!audio.currentTime || audio.ended)}
   }
 
-  // Браузеры (особенно iOS Safari) могут блокировать звук до первого касания — запускаем сразу при любом действии.
+  // Пытаемся сразу при загрузке; если браузер заблокировал звук — запускаем на первом же касании/клике/клавише.
   ['click','touchend','pointerup','keydown'].forEach(evt=>{
-    document.addEventListener(evt,()=>{if(!musicUnlocked && !userPaused) startMusic(false)},{passive:true});
+    document.addEventListener(evt,e=>{
+      if(musicUnlocked || userPaused) return;
+      if(e.target && (e.target.closest('#musicToggle')||e.target.closest('#musicPrompt'))) return;
+      startMusic(false);
+    },{capture:true,passive:true});
   });
   audio.addEventListener('loadedmetadata',()=>{if(!audio.currentTime)seekToStart()},{once:true});
+  audio.addEventListener('canplay',()=>{if(!audio.paused)seekToStart();else if(!userPaused&&!musicUnlocked)startMusic(true)},{once:true});
   audio.addEventListener('ended',()=>startMusic(true));
   audio.addEventListener('play',syncMusicUI);
   audio.addEventListener('pause',syncMusicUI);
+  audio.addEventListener('error',syncMusicUI);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!userPaused)startMusic(false)});
+  window.addEventListener('pageshow',()=>{if(!userPaused)startMusic(false)});
   musicBtn.addEventListener('click',toggleMusic);
-  musicPrompt.addEventListener('click',toggleMusic);
+  musicPrompt.addEventListener('click',()=>startMusic(true));
   seekToStart();
   startMusic(true);
 
