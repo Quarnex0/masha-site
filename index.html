@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -60,7 +60,7 @@
         <div>
           <h2>С того самого дня,<br>когда ты появилась<br>в моей жизни<span class="pink">…</span></h2>
           <p class="body-copy">Всё стало ярче, теплее и лучше. Спасибо тебе за каждую улыбку, за поддержку и за то, что ты рядом.</p>
-          <a class="text-link" href="#timeline">Продолжить историю <span>↗</span></a>
+          <a class="text-link" href="#reasons">Продолжить <span>↗</span></a>
         </div>
         <div class="polaroid-stack">
           <figure class="polaroid polaroid-back"><img src="photos/photo-2026-09-04-2.jpg" alt="Наш вечер" onerror="this.style.display='none'"></figure>
@@ -102,34 +102,6 @@
     </section>
 
 
-    <section class="places-section section-wrap reveal" id="places">
-      <div class="section-kicker"><span></span> ГДЕ ВСЁ НАЧАЛОСЬ <span></span></div>
-      <p class="section-subtitle">Две точки, между которыми началась наша история.</p>
-      <div class="map-card">
-        <svg viewBox="0 0 760 330" role="img" aria-label="Схематичная карта двух важных для нас мест">
-          <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#d88aa5" stroke-opacity=".13"/></pattern></defs>
-          <rect width="760" height="330" rx="18" fill="url(#grid)"/>
-          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#6e344b" stroke-width="24" opacity=".45"/>
-          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#e6a0b8" stroke-width="1.5" opacity=".65"/>
-          <path d="M105 0 C145 100 80 190 150 330 M520 0 C470 105 570 200 530 330" fill="none" stroke="#8e5368" stroke-width="13" opacity=".28"/>
-          <path class="map-route" d="M145 82 Q380 20 615 240" fill="none" stroke="#ff9fbd" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round"/>
-          <g class="map-point" transform="translate(145 82)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="28" y="-10">29.07 · первая встреча</text><text x="28" y="10" class="map-coord">52.585694, 39.542544</text></g>
-          <g class="map-point" transform="translate(615 240)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="-28" y="-18" text-anchor="end">04.09 · первые фотографии</text><text x="-28" y="2" text-anchor="end" class="map-coord">52.581844, 39.551893</text></g>
-        </svg>
-      </div>
-      <p class="map-caption">Координаты твои — я только нарисовал дорогу между ними ♡</p>
-    </section>
-
-    <section class="timeline-section section-wrap reveal" id="timeline">
-      <div class="section-kicker"><span></span> ГЛАВЫ НАШЕЙ ИСТОРИИ <span></span></div>
-      <div class="timeline">
-        <article class="timeline-item"><time>29.07.2026</time><div><h3>Всё началось</h3><p>Первый день, с которого в моей жизни стало на одного человека больше.</p></div></article>
-        <article class="timeline-item"><time>АВГУСТ</time><div><h3>Первое свидание</h3><p>Кажется, именно тогда я понял: хочу продолжать.</p></div></article>
-        <article class="timeline-item"><time>СЕНТЯБРЬ</time><div><h3>Новые воспоминания</h3><p>Обычные дни стали особенными, потому что мы проводили их вместе.</p></div></article>
-        <article class="timeline-item"><time>29.10.2026</time><div><h3>Три месяца вместе</h3><p>Маленькая веха. До большой — ещё целая жизнь вместе.</p></div></article>
-      </div>
-    </section>
-
     <section class="letter-section section-wrap reveal" id="letter">
       <div class="section-kicker"><span></span> ПИСЬМО ДЛЯ ТЕБЯ <span></span></div>
       <div class="letter-layout">
@@ -155,7 +127,7 @@
       <div class="hug-widget">
         <span class="hug-label">виртуальные обнимашки</span>
         <strong id="hugCount">0</strong>
-        <button id="hugButton" class="hug-button">Обнять Машу ещё раз ♡</button>
+        <button id="hugButton" class="hug-button">Обнимашки</button>
       </div>
     </section>
 
@@ -199,6 +171,6 @@
   <audio id="bgMusic" preload="auto" src="audio/bushido-zho.mp3"></audio>
   <button class="music-prompt" id="musicPrompt" aria-label="Включить музыку">♫ <span>коснись экрана — включится музыка</span></button>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
