@@ -1,10 +1,10 @@
-const CACHE = "masha-site-v5";
+const CACHE = "masha-site-v6";
 
 const ASSETS = [
   "./",
-  "./index.html",
-  "./styles.css",
-  "./script.js",
+  "./index.html?v=6",
+  "./styles.css?v=6",
+  "./script.js?v=6",
   "./manifest.json",
   "./apple-touch-icon.png",
   "./icon-192.png",
@@ -16,7 +16,9 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => Promise.all(ASSETS.map((a) => cache.add(new Request(a, { cache: "reload" })))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -33,7 +35,18 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return; // шрифты и внешние ресурсы не кэшируем
-  if (url.pathname.endsWith('.mp3')) return; // аудио отдаём напрямую (Range-запросы)
+  if (url.pathname.endsWith(".mp3")) return; // аудио отдаём напрямую (Range-запросы)
+
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match("./")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
@@ -42,7 +55,7 @@ self.addEventListener("fetch", (event) => {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => caches.match("./index.html?v=6"));
     })
   );
 });
