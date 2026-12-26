@@ -1,218 +1,200 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Для Маши ♥ 3 месяца вместе</title>
-  <meta name="description" content="Маленький сайт-открытка для Маши: наши 3 месяца вместе." />
-  <meta name="theme-color" content="#ff6f9c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Маша ♥" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16090e">
+  <meta name="description" content="Маленькая вселенная, созданная для Маши.">
+  <title>Для Маши ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="hearts-layer" id="hearts" aria-hidden="true"></div>
-  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить ночной режим" title="Авто: после 21:00. Нажми, чтобы переключить вручную">🌙</button>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="На главную">♡</a>
+    <nav>
+      <a href="#home" class="active">Главная</a>
+      <a href="#story">Наша история</a>
+      <a href="#moments">Моменты</a>
+      <a href="#letter">Для тебя</a>
+    </nav>
+    <button class="music-toggle" id="musicToggle" aria-label="Включить музыку" title="Включить музыку">
+      <span class="music-icon">♫</span><span class="music-label">Музыка</span>
+    </button>
+  </header>
 
-  <main class="page">
-    <header class="hero">
-      <div class="badge">💌 для Маши</div>
-      <h1>Мы вместе уже <span class="accent" id="heroDays">…</span> дней</h1>
-      <p class="lead">С 29 июля 2026-го. И, пожалуйста, ещё очень-очень долго.</p>
-
-      <div class="stats" aria-label="Наши числа">
-        <div class="stat"><span id="statDays">…</span><small id="statDaysLabel">дней вместе</small></div>
-        <div class="stat"><span id="statMonths">…</span><small id="statMonthsLabel">месяцев вместе</small></div>
-        <div class="stat"><span>∞</span><small>планов на будущее</small></div>
-      </div>
-    </header>
-
-    <section class="card terminal" aria-labelledby="terminalTitle">
-      <div class="terminal-bar">
-        <span class="dot dot-pink"></span><span class="dot dot-yellow"></span><span class="dot dot-mint"></span>
-        <h2 id="terminalTitle">маша@сердце:~</h2>
-      </div>
-
-      <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite"></div>
-
-      <form class="input-row" id="terminalForm" autocomplete="off">
-        <label class="prompt" for="terminalInput">маша@сердце:~$</label>
-        <input id="terminalInput" name="command" type="text" placeholder="набери help и нажми Enter" spellcheck="false" aria-label="Команда" />
-        <button type="submit" aria-label="Выполнить команду">↵</button>
-      </form>
-
-      <div class="chips" id="chips" aria-label="Быстрые команды">
-        <button type="button" data-command="help">help</button>
-        <button type="button" data-command="cat why.txt">cat why.txt</button>
-        <button type="button" data-command="./hug.sh">./hug.sh</button>
-        <button type="button" data-command="git log">git log</button>
-        <button type="button" data-command="surprise">surprise 💗</button>
-      </div>
-    </section>
-
-    <div class="duo">
-      <section class="card mini-card countdown-card" aria-labelledby="countdownTitle">
-        <h2 id="countdownTitle">Следующая веха</h2>
-        <p class="big-number"><span id="countdownDays">…</span> <small id="countdownLabel">дней</small></p>
-        <p class="tiny" id="countdownText">до следующей даты вместе</p>
-        <div class="progress" aria-hidden="true">
-          <div class="progress-fill" id="countdownProgress"></div>
-          <span class="progress-heart">♥</span>
+  <main>
+    <section class="hero scene" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> маленькая история о большой любви <span></span></p>
+        <h1>Маша<span class="pink">♡</span></h1>
+        <p class="hero-lead">Ты — моё самое большое счастье.<br>Я очень тебя люблю.</p>
+        <a class="outline-button" href="#story">Открыть нашу историю <span>↓</span></a>
+        <div class="hero-counter">
+          <span class="counter-number" id="heroDays">—</span>
+          <span class="counter-caption">дней вместе</span>
         </div>
-      </section>
-
-      <section class="card mini-card hugs-card" aria-labelledby="hugsTitle">
-        <h2 id="hugsTitle">Счётчик обнимашек</h2>
-        <p class="big-number heart-number" id="hugCount">0</p>
-        <p class="tiny" id="hugPhrase">Нажми, чтобы обнять Машу</p>
-        <button class="hug-button" id="hugButton" type="button">🤗 Обнять ещё раз</button>
-      </section>
-    </div>
-
-    <section class="card photos-section" id="photos" aria-labelledby="photosTitle">
-      <div class="section-heading">
-        <h2 id="photosTitle">Наши моменты 📸</h2>
-        <p class="tiny">нажми на фотографию — откроется побольше</p>
       </div>
+      <div class="hero-art reveal delay-2">
+        <div class="halo-heart" aria-hidden="true">♡</div>
+        <div class="rose-frame">
+          <img src="photos/photo-2026-09-04-1.jpg" alt="Наш особенный момент" onerror="this.style.display='none'">
+          <div class="rose-caption">ты — моё любимое место</div>
+        </div>
+        <span class="floating-petal p1"></span><span class="floating-petal p2"></span>
+        <span class="floating-petal p3"></span>
+      </div>
+      <a class="scroll-cue" href="#story"><span></span> листай дальше</a>
+    </section>
 
-      <div class="polaroids">
-        <!-- Подписи можно поменять на свои -->
-        <figure class="polaroid" data-caption="04 сентября — просто один из наших вечеров">
-          <button class="photo-button" type="button" aria-label="Открыть фотографию от 4 сентября">
-            <img src="photos/photo-2026-09-04-1.jpg" alt="Наше фото от 4 сентября" loading="lazy" />
-            <span class="photo-zoom">🔍</span>
-          </button>
-          <figcaption>04.09 · один из наших вечеров</figcaption>
-        </figure>
-
-        <figure class="polaroid" data-caption="04 сентября — и снова ты рядом">
-          <button class="photo-button" type="button" aria-label="Открыть вторую фотографию от 4 сентября">
-            <img src="photos/photo-2026-09-04-2.jpg" alt="Наше второе фото от 4 сентября" loading="lazy" />
-            <span class="photo-zoom">🔍</span>
-          </button>
-          <figcaption>04.09 · и снова ты рядом</figcaption>
-        </figure>
-
-        <figure class="polaroid" data-caption="20 сентября — хочу запомнить навсегда">
-          <button class="photo-button" type="button" aria-label="Открыть фотографию от 20 сентября">
-            <img src="photos/photo-2026-09-20.jpg" alt="Наше фото от 20 сентября" loading="lazy" />
-            <span class="photo-zoom">🔍</span>
-          </button>
-          <figcaption>20.09 · хочу запомнить навсегда</figcaption>
-        </figure>
+    <section class="intro section-wrap reveal" id="story">
+      <div class="section-kicker"><span></span> НАША ИСТОРИЯ <span></span></div>
+      <div class="story-layout">
+        <div>
+          <h2>С того самого дня,<br>когда ты появилась<br>в моей жизни<span class="pink">…</span></h2>
+          <p class="body-copy">Всё стало ярче, теплее и лучше. Спасибо тебе за каждую улыбку, за поддержку и за то, что ты рядом.</p>
+          <a class="text-link" href="#timeline">Продолжить историю <span>↗</span></a>
+        </div>
+        <div class="polaroid-stack">
+          <figure class="polaroid polaroid-back"><img src="photos/photo-2026-09-04-2.jpg" alt="Наш вечер" onerror="this.style.display='none'"></figure>
+          <figure class="polaroid polaroid-front"><img src="photos/photo-2026-09-20.jpg" alt="Ещё одно воспоминание" onerror="this.style.display='none'"><figcaption>один из тех дней ♡</figcaption></figure>
+        </div>
       </div>
     </section>
 
-    <div class="lightbox" id="lightbox" hidden>
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
-      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Предыдущее фото">‹</button>
-      <figure class="lightbox-figure">
-        <img id="lightboxImage" src="" alt="" />
-        <figcaption id="lightboxCaption"></figcaption>
-      </figure>
-      <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Следующее фото">›</button>
-    </div>
-
-    <section class="card map-section" id="places" aria-labelledby="placesTitle">
-      <div class="section-heading">
-        <h2 id="placesTitle">Где всё началось 🗺️</h2>
-        <p class="tiny">две точки, между которыми началась наша история</p>
+    <section class="reasons section-wrap reveal" id="reasons">
+      <div class="section-kicker"><span></span> ПРИЧИНЫ, ПОЧЕМУ Я ТЕБЯ ЛЮБЛЮ <span></span></div>
+      <div class="reasons-layout">
+        <div class="reason-grid">
+          <article class="reason-card"><b>♡</b><p>Ты умеешь делать самый обычный день особенным.</p></article>
+          <article class="reason-card"><b>☺</b><p>Когда ты смеёшься, у меня тоже меняется настроение.</p></article>
+          <article class="reason-card"><b>✧</b><p>Ты веришь в меня и поддерживаешь.</p></article>
+          <article class="reason-card"><b>∞</b><p>С тобой хочется делить каждый момент.</p></article>
+          <article class="reason-card"><b>♕</b><p>Ты — моё любимое чудо.</p></article>
+          <article class="reason-card"><b>♡</b><p>Просто ты. И этого уже достаточно.</p></article>
+        </div>
+        <div class="heart-art" aria-hidden="true"><div class="heart-glow">♡</div><span>для тебя</span></div>
       </div>
-
-      <svg class="map-svg" viewBox="0 0 600 300" role="img" aria-labelledby="mapSvgTitle mapSvgDesc">
-        <title id="mapSvgTitle">Карта наших мест</title>
-        <desc id="mapSvgDesc">Место первой встречи и место первых фотографий</desc>
-        <defs>
-          <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1" />
-          </pattern>
-        </defs>
-
-        <rect width="600" height="300" rx="20" fill="url(#mapGrid)" />
-        <path d="M0 214 C120 170 186 246 306 190 S486 120 600 152" fill="none" stroke="#ffd9e8" stroke-width="16" stroke-linecap="round" opacity="0.75" />
-        <path d="M92 0 C126 92 70 168 132 300" fill="none" stroke="#e7deff" stroke-width="10" stroke-linecap="round" opacity="0.8" />
-        <path d="M432 0 C402 82 474 166 430 300" fill="none" stroke="#e7deff" stroke-width="8" stroke-linecap="round" opacity="0.7" />
-
-        <path class="route-line" d="M121 71 Q300 92 479 229" fill="none" stroke="#ff6f9c" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round" />
-
-        <g transform="translate(121 71)">
-          <g class="map-pin">
-            <path d="M0 0 C-14 -18 -18 -28 -18 -38 A18 18 0 1 1 18 -38 C18 -28 14 -18 0 0Z" fill="#ff6f9c" />
-            <circle cx="0" cy="-38" r="6" fill="#fff" />
-            <text class="map-label" x="28" y="-32">29.07 · первая встреча</text>
-            <text class="map-sub" x="28" y="-15">52.585694, 39.542544</text>
-          </g>
-        </g>
-
-        <g transform="translate(479 229)">
-          <g class="map-pin map-pin-second">
-            <path d="M0 0 C-14 -18 -18 -28 -18 -38 A18 18 0 1 1 18 -38 C18 -28 14 -18 0 0Z" fill="#7c5cff" />
-            <circle cx="0" cy="-38" r="6" fill="#fff" />
-            <text class="map-label" x="-28" y="-46" text-anchor="end">04.09 · первые фотографии</text>
-            <text class="map-sub" x="-28" y="-29" text-anchor="end">52.581844, 39.551893</text>
-          </g>
-        </g>
-
-        <g class="map-compass" transform="translate(556 44)">
-          <circle r="18" fill="rgba(255,255,255,0.7)" />
-          <path d="M0 -12 L4 2 L0 -1 L-4 2Z" fill="#ff6f9c" />
-          <text class="map-compass-letter" x="0" y="13" text-anchor="middle">С</text>
-        </g>
-      </svg>
-      <p class="tiny map-note">Координаты твои — я только нарисовал дорогу между ними ♥</p>
     </section>
 
-    <section class="card" id="timeline" aria-labelledby="timelineTitle">
-      <h2 id="timelineTitle">Наш git log <span class="tiny">— пока только три месяца, а хочется всю жизнь</span></h2>
-      <!-- Замени эти строки на ваши реальные моменты, когда захочешь. -->
-      <ol class="timeline-list">
-        <li><code>29.07.2026</code><strong>feat: всё началось</strong><p>Первый день, с которого в моей жизни стало на одного человека лучше.</p></li>
-        <li><code>август</code><strong>feat: первое свидание</strong><p>Кажется, именно тогда я понял: хочу продолжать.</p></li>
-        <li><code>сентябрь</code><strong>fix: научился просто слушать</strong><p>Оказалось, это лучшее, что я могу делать рядом с тобой.</p></li>
-        <li><code>29.10.2026</code><strong>release: 3 месяца 🎉</strong><p>Маленькая веха. До большой — ещё целая жизнь вместе.</p></li>
-        <li class="placeholder"><code>TODO</code><strong>здесь будет наша история</strong><p>Допиши сюда то, что знаешь только ты ♥</p></li>
-      </ol>
+    <section class="moments section-wrap reveal" id="moments">
+      <div class="section-kicker"><span></span> НАШИ МОМЕНТЫ <span></span></div>
+      <p class="section-subtitle">Маленькие мгновения, которые хочется хранить.</p>
+      <div class="gallery">
+        <button class="gallery-photo tilt-left" data-photo="photos/photo-2026-09-04-1.jpg" data-caption="04 сентября — один из наших вечеров">
+          <img src="photos/photo-2026-09-04-1.jpg" alt="Наше фото от 4 сентября"><span>04.09 · один из наших вечеров</span>
+        </button>
+        <button class="gallery-photo tilt-right" data-photo="photos/photo-2026-09-04-2.jpg" data-caption="04 сентября — и снова ты рядом">
+          <img src="photos/photo-2026-09-04-2.jpg" alt="Наше второе фото от 4 сентября"><span>04.09 · и снова ты рядом</span>
+        </button>
+        <button class="gallery-photo tilt-left-small" data-photo="photos/photo-2026-09-20.jpg" data-caption="20 сентября — хочу запомнить навсегда">
+          <img src="photos/photo-2026-09-20.jpg" alt="Наше фото от 20 сентября"><span>20.09 · хочу запомнить навсегда</span>
+        </button>
+      </div>
+      <p class="gallery-note">Нажми на фотографию, чтобы рассмотреть её поближе ♡</p>
     </section>
 
-    <section class="card" id="reasons" aria-labelledby="reasonsTitle">
-      <h2 id="reasonsTitle">Почему я тебя люблю <span class="tiny">— ох, неполный список</span></h2>
-      <ul class="reason-grid">
-        <li>умеешь делать самый обычный день особенным</li>
-        <li>когда ты смеёшься, у меня тоже меняется настроение</li>
-        <li>терпишь мои шутки про код (почти всегда)</li>
-        <li>обнимаешь так, что не хочется никуда идти</li>
-        <li>даже скучные очереди с тобой кажутся короче</li>
-        <li>просто ты. И этого уже достаточно</li>
-      </ul>
+
+    <section class="places-section section-wrap reveal" id="places">
+      <div class="section-kicker"><span></span> ГДЕ ВСЁ НАЧАЛОСЬ <span></span></div>
+      <p class="section-subtitle">Две точки, между которыми началась наша история.</p>
+      <div class="map-card">
+        <svg viewBox="0 0 760 330" role="img" aria-label="Схематичная карта двух важных для нас мест">
+          <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#d88aa5" stroke-opacity=".13"/></pattern></defs>
+          <rect width="760" height="330" rx="18" fill="url(#grid)"/>
+          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#6e344b" stroke-width="24" opacity=".45"/>
+          <path d="M0 235 C130 170 210 280 350 190 S590 90 760 155" fill="none" stroke="#e6a0b8" stroke-width="1.5" opacity=".65"/>
+          <path d="M105 0 C145 100 80 190 150 330 M520 0 C470 105 570 200 530 330" fill="none" stroke="#8e5368" stroke-width="13" opacity=".28"/>
+          <path class="map-route" d="M145 82 Q380 20 615 240" fill="none" stroke="#ff9fbd" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round"/>
+          <g class="map-point" transform="translate(145 82)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="28" y="-10">29.07 · первая встреча</text><text x="28" y="10" class="map-coord">52.585694, 39.542544</text></g>
+          <g class="map-point" transform="translate(615 240)"><circle r="19" fill="#ed91ae" opacity=".18"/><circle r="8" fill="#f7b3c9"/><text x="-28" y="-18" text-anchor="end">04.09 · первые фотографии</text><text x="-28" y="2" text-anchor="end" class="map-coord">52.581844, 39.551893</text></g>
+        </svg>
+      </div>
+      <p class="map-caption">Координаты твои — я только нарисовал дорогу между ними ♡</p>
     </section>
 
-    <section class="card secret" aria-labelledby="secretTitle">
-      <h2 id="secretTitle">Один клик — и станет ещё милее</h2>
-      <button class="heart-button" id="surpriseButton" type="button">Нажми сюда 💗</button>
-      <p class="secret-text" id="secretText" hidden>
-        Маша, три месяца — это только первый коммит.<br />
-        Я хочу быть с тобой в каждой следующей версии.<br />
-        Спасибо, что ты есть. ♥
-      </p>
+    <section class="timeline-section section-wrap reveal" id="timeline">
+      <div class="section-kicker"><span></span> ГЛАВЫ НАШЕЙ ИСТОРИИ <span></span></div>
+      <div class="timeline">
+        <article class="timeline-item"><time>29.07.2026</time><div><h3>Всё началось</h3><p>Первый день, с которого в моей жизни стало на одного человека больше.</p></div></article>
+        <article class="timeline-item"><time>АВГУСТ</time><div><h3>Первое свидание</h3><p>Кажется, именно тогда я понял: хочу продолжать.</p></div></article>
+        <article class="timeline-item"><time>СЕНТЯБРЬ</time><div><h3>Новые воспоминания</h3><p>Обычные дни стали особенными, потому что мы проводили их вместе.</p></div></article>
+        <article class="timeline-item"><time>29.10.2026</time><div><h3>Три месяца вместе</h3><p>Маленькая веха. До большой — ещё целая жизнь вместе.</p></div></article>
+      </div>
     </section>
 
-    <section class="card install" aria-labelledby="installTitle">
-      <h2 id="installTitle">Чтобы я был всегда под рукой 📲</h2>
-      <p>Открой ссылку в <strong>Safari</strong> → кнопка «Поделиться» → <strong>«На главный экран»</strong>. Появится сердечко — нажми на него, и сайт откроется почти как приложение.</p>
-      <p class="tiny">Настоящий виджет с живым счётчиком на iOS можно сделать только в нативном приложении, но иконка на главном экране работает почти так же ♥</p>
+    <section class="letter-section section-wrap reveal" id="letter">
+      <div class="section-kicker"><span></span> ПИСЬМО ДЛЯ ТЕБЯ <span></span></div>
+      <div class="letter-layout">
+        <button class="envelope" id="openLetter" aria-label="Открыть письмо">
+          <span class="envelope-flap"></span><span class="wax-seal">♡</span><span class="envelope-hint">нажми, чтобы открыть</span>
+        </button>
+        <div class="letter-copy">
+          <h2>Маша, это всё —<br>для тебя<span class="pink">.</span></h2>
+          <p>Спасибо тебе за всё. Я безумно тебя люблю и хочу создавать с тобой ещё тысячи счастливых воспоминаний.</p>
+          <button class="outline-button" id="readLetter">Открыть письмо <span>♡</span></button>
+        </div>
+      </div>
     </section>
 
-    <footer>сделано с ♥ и парой строк кода · <span id="year"></span></footer>
+    <section class="together section-wrap reveal">
+      <div class="section-kicker"><span></span> МЫ ВМЕСТЕ УЖЕ <span></span></div>
+      <div class="stats-row">
+        <div class="glass-stat"><strong id="daysTogether">—</strong><span>дней</span></div>
+        <div class="glass-stat"><strong id="monthsTogether">—</strong><span>месяцев</span></div>
+        <div class="glass-stat"><strong>∞</strong><span>планов</span></div>
+      </div>
+      <div class="milestone"><span>СЛЕДУЮЩАЯ ВЕХА</span><strong id="milestoneDays">—</strong><small>дней до полугодия вместе · 29 января 2027</small></div>
+      <div class="hug-widget">
+        <span class="hug-label">виртуальные обнимашки</span>
+        <strong id="hugCount">0</strong>
+        <button id="hugButton" class="hug-button">Обнять Машу ещё раз ♡</button>
+      </div>
+    </section>
+
+    <section class="terminal-section section-wrap reveal">
+      <div class="terminal-window">
+        <div class="terminal-top"><span></span><span></span><span></span><b>маша@сердце:~</b></div>
+        <div class="terminal-output" id="terminalOutput">Система запущена. Введи <b>help</b>, чтобы увидеть секретные команды.</div>
+        <form id="terminalForm"><label for="terminalInput">♡ $</label><input id="terminalInput" autocomplete="off" placeholder="введи команду…"><button>↵</button></form>
+        <div class="terminal-shortcuts"><button data-command="help">help</button><button data-command="cat why.txt">cat why.txt</button><button data-command="./hug.sh">./hug.sh</button><button data-command="git log">git log</button><button data-command="surprise">surprise</button></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-roses">✿</div>
+      <p class="eyebrow">И ЭТО ТОЛЬКО НАЧАЛО</p>
+      <h2>Я тебя очень люблю,<br><em>Маша</em> <span class="pink">♡</span></h2>
+      <p>И всегда буду рядом.</p>
+      <div class="footer-heart">♡</div>
+      <a href="#home" class="back-top">Наверх ↑</a>
+    </footer>
   </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <button class="lightbox-arrow prev" id="photoPrev" aria-label="Предыдущее фото">‹</button>
+    <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox-arrow next" id="photoNext" aria-label="Следующее фото">›</button>
+  </div>
+
+  <div class="letter-modal" id="letterModal" aria-hidden="true">
+    <button class="modal-close" id="closeLetter" aria-label="Закрыть">×</button>
+    <article class="letter-paper">
+      <span class="letter-small">МОЕЙ ЛЮБИМОЙ МАШЕ</span>
+      <h2>Маша, любимая ♡</h2>
+      <p>Я не знаю, как уместить все чувства в одном письме. Но я точно знаю, что рядом с тобой даже самые обычные моменты становятся особенными.</p>
+      <p>Спасибо за твою улыбку, за заботу, за поддержку и за то, что ты есть в моей жизни. Я хочу продолжать узнавать тебя, радовать тебя и создавать наши общие воспоминания.</p>
+      <p class="signature">Я очень тебя люблю. ♡</p>
+    </article>
+  </div>
 
   <script src="script.js"></script>
 </body>
