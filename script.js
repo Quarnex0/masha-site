@@ -62,12 +62,43 @@
   $('#terminalForm').addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())runCommand(input.value);input.value=''});
   $$('.terminal-shortcuts button').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
 
-  // Музыкальная кнопка: оригинальная тихая мелодия на Web Audio, без сторонних треков.
-  let audioCtx=null, master=null, playing=false, melodyTimer=null, note=0;
-  const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,493.88];
-  function playNote(){if(!audioCtx||!master)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.12);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.15);osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+1.2)}
-  async function toggleMusic(){const btn=$('#musicToggle');if(!playing){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination);playing=true;playNote();melodyTimer=setInterval(playNote,850);btn.classList.add('playing');btn.setAttribute('aria-label','Выключить музыку');btn.title='Выключить музыку'}else{playing=false;clearInterval(melodyTimer);if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.08);btn.classList.remove('playing');btn.setAttribute('aria-label','Включить музыку');btn.title='Включить музыку'}}
-  $('#musicToggle').addEventListener('click',toggleMusic);
+  // Музыка: «Где бы я ни был» — BUSHIDO ZHO, старт примерно с 24-й секунды, автозапуск при входе.
+  const TRACK_START = 24;
+  const audio=$('#bgMusic'), musicBtn=$('#musicToggle'), musicPrompt=$('#musicPrompt');
+  let userPaused=false, musicUnlocked=false;
+
+  function seekToStart(){
+    try{ if(audio.readyState>=1) audio.currentTime=TRACK_START; }catch(_){}
+  }
+  function syncMusicUI(){
+    const on=!audio.paused && !audio.ended;
+    musicBtn.classList.toggle('playing',on);
+    musicBtn.setAttribute('aria-label',on?'Выключить музыку':'Включить музыку');
+    musicBtn.title=on?'Выключить музыку':'Включить музыку';
+    musicPrompt.classList.toggle('show',!on && !userPaused);
+  }
+  function startMusic(reset){
+    if(userPaused) return Promise.resolve();
+    if(reset || !audio.currentTime) seekToStart();
+    return audio.play().then(()=>{musicUnlocked=true;syncMusicUI()}).catch(()=>syncMusicUI());
+  }
+  function toggleMusic(){
+    if(!audio.paused && !audio.ended){userPaused=true;audio.pause();syncMusicUI()}
+    else{userPaused=false;startMusic(!audio.currentTime || audio.ended)}
+  }
+
+  // Браузеры (особенно iOS Safari) могут блокировать звук до первого касания — запускаем сразу при любом действии.
+  ['click','touchend','pointerup','keydown'].forEach(evt=>{
+    document.addEventListener(evt,()=>{if(!musicUnlocked && !userPaused) startMusic(false)},{passive:true});
+  });
+  audio.addEventListener('loadedmetadata',()=>{if(!audio.currentTime)seekToStart()},{once:true});
+  audio.addEventListener('ended',()=>startMusic(true));
+  audio.addEventListener('play',syncMusicUI);
+  audio.addEventListener('pause',syncMusicUI);
+  musicBtn.addEventListener('click',toggleMusic);
+  musicPrompt.addEventListener('click',toggleMusic);
+  seekToStart();
+  startMusic(true);
 
   // Активный пункт навигации.
   const sections=$$('main section[id]');
