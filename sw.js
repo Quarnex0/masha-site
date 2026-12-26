@@ -1,4 +1,4 @@
-const CACHE = "masha-site-v4";
+const CACHE = "masha-site-v5";
 
 const ASSETS = [
   "./",
