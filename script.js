@@ -64,7 +64,9 @@
 
   // Музыка: «Где бы я ни был» — BUSHIDO ZHO, старт примерно с 24-й секунды, автозапуск при входе.
   const TRACK_START = 24;
+  const MUSIC_VOLUME = 0.2;
   const audio=$('#bgMusic'), musicBtn=$('#musicToggle'), musicPrompt=$('#musicPrompt');
+  audio.volume = MUSIC_VOLUME;
   let userPaused=false, musicUnlocked=false;
 
   function seekToStart(){
@@ -79,6 +81,7 @@
   }
   function startMusic(reset){
     if(userPaused) return Promise.resolve();
+    audio.volume = MUSIC_VOLUME;
     if(reset || !audio.currentTime) seekToStart();
     return audio.play().then(()=>{musicUnlocked=true;syncMusicUI()}).catch(()=>syncMusicUI());
   }
