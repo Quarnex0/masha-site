@@ -1,4 +1,4 @@
-const CACHE = "masha-site-v3";
+const CACHE = "masha-site-v4";
 
 const ASSETS = [
   "./",
@@ -33,6 +33,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return; // шрифты и внешние ресурсы не кэшируем
+  if (url.pathname.endsWith('.mp3')) return; // аудио отдаём напрямую (Range-запросы)
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
